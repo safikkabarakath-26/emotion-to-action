@@ -48,15 +48,15 @@ const analyzeConcern = async () => {
   setAnalyzing(true);
 
   try {
-    const response = await fetch("http://localhost:5000/analyze", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        concern: concern,
-      }),
-    });
+    const response = await fetch("/api/analyze", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    message: concern,
+  }),
+});
 
     if (!response.ok) {
       throw new Error("Server error");

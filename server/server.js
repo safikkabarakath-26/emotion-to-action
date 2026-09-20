@@ -12,12 +12,18 @@ app.get("/", (req, res) => {
   });
 });
 
-app.post("/analyze", (req, res) => {
-  const { concern } = req.body;
+app.post("/api/analyze", (req, res) => {
+  const { message } = req.body;
 
-  console.log("Concern received:", concern);
+  if (!message) {
+    return res.status(400).json({
+      error: "Please enter your concern.",
+    });
+  }
 
-  const text = concern.toLowerCase();
+  console.log("Concern received:", message);
+
+  const text = message.toLowerCase();
 
   let category = "Emotional Wellbeing";
 
@@ -90,8 +96,8 @@ app.post("/analyze", (req, res) => {
   });
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`AI server running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`AI server running on port ${PORT}`);
 });
